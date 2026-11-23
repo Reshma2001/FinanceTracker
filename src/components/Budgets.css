@@ -162,7 +162,7 @@
     }
 
     .budgetCategoryHeader span {
-        color: var(--muted);
+        color: var(--ink);
         font-size: 13px;
     }
 

@@ -9,15 +9,11 @@ main {
 }
 
 .closeModal {
-    color: var(--muted);
+    color: var(--ink);
     font-size: 2rem;
     line-height: 1;
     cursor: pointer;
 }
-
-    .closeModal:hover {
-        color: var(--ink);
-    }
 
 .inlineError {
     color: var(--danger);
