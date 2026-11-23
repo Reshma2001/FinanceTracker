@@ -20,34 +20,63 @@ function formatMonth(month) {
 }
 
 export default function Budgets() { 
-	const { currentMonth, setCurrentMonth, budgetList, totalBudget, totalSpend, remainingAmount, totalUsagePercentage, addBuget, deleteBudget } = useFinance();	
+	const { currentMonth, setCurrentMonth, budgetList, totalBudget, totalSpend, remainingAmount, totalUsagePercentage, addBuget, updateBudget, deleteBudget } = useFinance();	
+
 	const [isModalOpen, setIsModalOpen] = useState(false);
+	const [editingBudget, setEditingBudget] = useState(null);
 	const [category, setCategory] = useState("");
 	const [amount, setAmount] = useState("");
 	const [month, setMonth] = useState(currentMonth);
 
-	function handleBudgetCreate(event) {
+	function resetBudgetForm() {
+		setCategory("");
+		setAmount("");
+		setMonth(currentMonth);
+		setEditingBudget(null);
+		setIsModalOpen(false);
+	}
+
+	function handleCreateBudget() {
+		resetBudgetForm();
+		setIsModalOpen(true);
+	}
+
+	function handleEditBudget(budget) {
+		setEditingBudget(budget);
+		setCategory(budget.category);
+		setAmount(String(budget.amount));
+		setMonth(budget.month);
+		setIsModalOpen(true);
+	}
+
+	function handleBudgetSubmit(event) {
 		event.preventDefault();
 
 		const budgetAmount = Number(amount);
 
-		if (!category.trim() || !month || !budgetAmount || budgetAmount <= 0) {
+		if (
+			!category.trim() ||
+			!month ||
+			!budgetAmount ||
+			budgetAmount <= 0
+		) {
 			return;
 		}
 
-		const newBudget = {			
+		const budgetData = {
 			category: category.trim(),
 			amount: budgetAmount,
-			month
+			month,
 		};
-		
-		addBuget(newBudget)
 
-		setCategory("");
-		setAmount("");
-		setMonth(currentMonth);
-		setIsModalOpen(false);
+		if (editingBudget) {
+			updateBudget(editingBudget.id, budgetData);
+		} else {
+			addBuget(budgetData);
+		}
+
 		setCurrentMonth(month);
+		resetBudgetForm();
 	}
 
 	function handleBudgetDelete(id) {
@@ -66,8 +95,9 @@ export default function Budgets() {
 					</div>
 
 					<button
+						type="button"
 						className="btnForAddBudget"
-						onClick={() => setIsModalOpen(true)}
+						onClick={handleCreateBudget}
 					>
 						+ Create Budget
 					</button>
@@ -146,15 +176,23 @@ export default function Budgets() {
 											<span>{formatMonth(budget.month)}</span>
 										</div>
 
-										<button
-											type="button"
-											className="deleteBudgetButton"
-											onClick={() =>
-												handleBudgetDelete(budget.id)
-											}
-										>
-											Delete
-										</button>
+										<div className="budgetCardActions">
+											<button
+												type="button"
+												className="editBudgetButton"
+												onClick={() => handleEditBudget(budget)}
+											>
+												Edit
+											</button>
+
+											<button
+												type="button"
+												className="deleteBudgetButton"
+												onClick={() => handleBudgetDelete(budget.id)}
+											>
+												Delete
+											</button>
+										</div>
 									</div>
 
 									<div className="budgetCategoryAmounts">
@@ -202,14 +240,15 @@ export default function Budgets() {
 
 			<AddBudget
 				isOpen={isModalOpen}
-				onClose={() => setIsModalOpen(false)}
-				onSubmit={handleBudgetCreate}
+				onClose={resetBudgetForm}
+				onSubmit={handleBudgetSubmit}
 				category={category}
 				setCategory={setCategory}
 				amount={amount}
 				setAmount={setAmount}
 				month={month}
 				setMonth={setMonth}
+				isEditing={Boolean(editingBudget)}
 			/>
 		</>
 	);

@@ -81,6 +81,21 @@ export function FinanceProvider({ children }) {
         setBudget((currentBudget) => currentBudget.filter(item => item.id !== budgetId));
     }
 
+    const updateBudget = (budgetId, updatedBudget) => {
+        setBudget((currentBudget) =>
+            currentBudget.map((item) =>
+                item.id === budgetId
+                    ? {
+                          ...item,
+                          category: updatedBudget.category,
+                          amount: Number(updatedBudget.amount),
+                          month: updatedBudget.month,
+                      }
+                    : item
+            )
+        );
+    };
+
     const budgetList = useMemo(() => {
         return budget.filter((item) => item.month === currentMonth);
     }, [budget, currentMonth]);
@@ -223,10 +238,11 @@ export function FinanceProvider({ children }) {
     }, [transactions]);
 
     const value = {
-        currentMonth,   
+        currentMonth,
         setCurrentMonth,
         budgetList,
         addBuget,
+        updateBudget,
         deleteBudget,
         ...budgetSummary,
         categories,
@@ -234,7 +250,7 @@ export function FinanceProvider({ children }) {
         transactions,
         addTransaction,
         deleteTransaction,
-        ...financeSummary
+        ...financeSummary,
     };
 
     return (

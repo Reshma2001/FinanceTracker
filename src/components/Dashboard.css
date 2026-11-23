@@ -114,6 +114,27 @@
         color: #dc2626;
     }
 
+.deleteTransactionButton {
+    min-height: 32px;
+    padding: 6px 10px;
+    border-radius: 7px;
+    background: #fee2e2;
+    color: #b91c1c;
+    font-size: 0.8rem;
+    font-weight: 700;
+}
+
+.deleteTransactionButton:hover {
+    background: #fecaca;
+    color: #991b1b;
+    transform: none;
+    box-shadow: none;
+}
+
+.transactionItem .deleteTransactionButton {
+    margin-left: auto;
+}
+
 @media (max-width: 600px) {
     .greetingsContainer,
     .barContainer {
@@ -124,5 +145,10 @@
         align-items: flex-start;
         flex-direction: column;
         gap: 8px;
+    }
+
+    .transactionItem .deleteTransactionButton {
+        align-self: flex-end;
+        margin-left: 0;
     }
 }

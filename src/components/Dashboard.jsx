@@ -7,10 +7,17 @@ import AddTransaction from "./AddTransaction";
 import ModalView from "../shared/ModalView";    
 import { useAuth } from "../context/useAuth";
 import { useFinance } from "../context/FinanceContext";
-
+ 
 export default function Dashboard() {
     const { user } = useAuth();
-    const { transactions, balanceAmount, incomeAmount, expenseAmount, chartData } = useFinance();
+    const {
+        transactions,
+        balanceAmount,
+        incomeAmount,
+        expenseAmount,
+        chartData,
+        deleteTransaction,
+    } = useFinance();
     const [isModalOpen, setIsModalOpen] = useState(false);
 
     const dateNow = new Date();
@@ -35,11 +42,12 @@ export default function Dashboard() {
     const recentTransactionItems = transactions
         .slice(0, 5)
         .map((item) => (
-        <RecentTransaction
-            key={item.id}
-            transaction={item}
-        />
-    ));
+            <RecentTransaction
+                key={item.id}
+                transaction={item}
+                onDelete={deleteTransaction}
+            />
+        ));
 
      function handleAddButton() {
          setIsModalOpen(true);

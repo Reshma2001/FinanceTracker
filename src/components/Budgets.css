@@ -166,20 +166,38 @@
         font-size: 13px;
     }
 
+.budgetCardActions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.editBudgetButton,
 .deleteBudgetButton {
+    min-height: 32px;
+    padding: 7px 10px;
     border: 0;
     border-radius: 6px;
-    padding: 7px 10px;
-    background: #fee2e2;
-    color: #b91c1c;
     cursor: pointer;
     font-size: 12px;
     font-weight: 600;
 }
 
-    .deleteBudgetButton:hover {
-        background: #fecaca;
-    }
+.editBudgetButton {
+    background: #dbeafe;
+    color: #1d4ed8;
+}
+
+.editBudgetButton:hover {
+    background: #bfdbfe;
+    transform: none;
+    box-shadow: none;
+}
+
+.deleteBudgetButton:hover {
+    transform: none;
+    box-shadow: none;
+}
 
 .budgetCategoryAmounts {
     display: flex;
@@ -306,5 +324,18 @@
     .budgetMonthSelector {
         align-items: flex-start;
         flex-direction: column;
+    }
+
+    .budgetCategoryHeader {
+        flex-direction: column;
+    }
+
+    .budgetCardActions {
+        width: 100%;
+    }
+
+    .editBudgetButton,
+    .deleteBudgetButton {
+        flex: 1;
     }
 }
