@@ -6,7 +6,7 @@
 
 .expenseType {
     min-width: 115px;
-    color: var(--muted);
+    color: var(--ink);
     font-size: .9rem;
     font-weight: 700;
 }

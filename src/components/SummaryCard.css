@@ -18,7 +18,7 @@
 }
 
 .summaryType {
-    color: var(--muted);
+    color: var(--ink);
     font-size: .9rem;
     font-weight: 600;
 }
