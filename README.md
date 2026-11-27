@@ -4,9 +4,7 @@
 
 Start the development server:
 
-FinanceTracker is a React application for tracking income, expenses, balances, spending categories, and recent transactions.
-
-The project was created with React and Vite. It currently uses local dummy data to demonstrate the application's user interface and functionality.
+FinanceTracker is a React application for tracking income, expenses, balances, spending categories, budgets, and recent transactions. Data entered by the user is stored locally in the browser using `localStorage`. The project was created with React and Vite.
 
 ## Features
 
@@ -55,25 +53,29 @@ Navigate to the project directory:
 
 Install the dependencies:
 
-## Dummy Data
+## Data Storage
 
-The application currently uses local dummy data files:
+The application uses data entered by the user through the application forms.
 
-- `data/financeData.js`
-- `data/transactionData.js`
-- `data/categoryData.js`
-- `data/userData.js`
+The following user-created data is stored in the browser's `localStorage`:
 
-The data is used to populate the dashboard and transaction views. Transactions are not currently stored in a database or backend service.
+- Transactions
+- Budgets
+- Categories
+- Selected finance data
+
+The data remains available after refreshing or reopening the application in the same browser. It is not stored in a remote database and is not shared between browsers or devices.
+
+The application creates default transaction categories when no categories are present in `localStorage`.
 
 ## Current Limitations
 
-- Data is not persisted after the application is closed.
-- The transaction page currently uses separate dummy data.
-- Search functionality is not implemented yet.
-- Budget and category management are currently placeholders.
-- Authentication is not implemented.
+- Data is stored only in the browser's `localStorage`.
+- Data is not synchronized with a server or database.
+- Data is not shared between browsers or devices.
+- Authentication is for demonstration purposes only.
 - Backend integration is not implemented.
+- Passwords are not securely hashed or stored by a backend service.
 
 ## Future Improvements
 
@@ -83,7 +85,6 @@ The data is used to populate the dashboard and transaction views. Transactions a
 - Implement transaction search and filtering.
 - Add charts for income and expense trends.
 - Add budget management.
-- Add authentication.
 - Connect the application to a backend API.
 - Add unit and component tests.
 
